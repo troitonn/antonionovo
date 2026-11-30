@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMS Negócios · Inteligência financeira para o agronegócio</title>
+<meta name="description" content="A AMS estrutura soluções financeiras para o agronegócio: crédito estruturado, capital de giro, reestruturação de passivos e mercado de capitais, com atendimento individual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#173D32;
+    --verde-2:#21503F;
+    --musgo:#3E5B3A;
+    --dourado:#B69A61;
+    --dourado-claro:#D6C08F;
+    --off:#F4F3EE;
+    --areia:#E9E5D9;
+    --grafite:#303735;
+    --grafite-2:#5B635F;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --r:14px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--grafite);background:var(--off);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--dourado)}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;color:var(--verde)}
+  h2{font-size:clamp(34px,4.2vw,52px);margin:14px 0 18px}
+  .lead{font-size:18.5px;color:var(--grafite-2);max-width:680px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;border:1.5px solid transparent;transition:.25s}
+  .btn-gold{background:var(--dourado);color:var(--verde)}
+  .btn-gold:hover{background:var(--dourado-claro)}
+  .btn-ghost{border-color:rgba(244,243,238,.45);color:var(--off)}
+  .btn-ghost:hover{border-color:var(--dourado);color:var(--dourado-claro)}
+  .btn-green{background:var(--verde);color:var(--off)}
+  .btn-green:hover{background:var(--verde-2)}
+  .arrow{transition:transform .25s}
+  .btn:hover .arrow{transform:translateX(4px)}
+  section{padding:110px 0}
+
+  /* NAV */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+  header.scrolled{background:rgba(23,61,50,.96);backdrop-filter:blur(8px);box-shadow:0 6px 30px rgba(0,0,0,.18)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .logo{display:flex;align-items:center;gap:12px;color:var(--off)}
+  .logo-svg{height:62px;width:auto;display:block}
+  .logo-svg.foot{height:64px}
+  .logo-mark{width:44px;height:44px;border:1.5px solid var(--dourado);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:17px;color:var(--dourado);letter-spacing:.04em}
+  .logo-txt b{display:block;font-family:var(--serif);font-size:23px;letter-spacing:.08em;line-height:1}
+  .logo-txt span{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--dourado-claro)}
+  .menu{display:flex;gap:30px;align-items:center}
+  .menu a{color:rgba(244,243,238,.85);font-size:14.5px;font-weight:600}
+  .menu a:hover{color:var(--dourado-claro)}
+  .menu .btn{padding:11px 20px;font-size:14px}
+  .burger{display:none;background:none;border:0;color:var(--off);font-size:28px;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--verde);color:var(--off);overflow:hidden;padding:140px 0 90px}
+  .hero{background:var(--verde) url("https://images.unsplash.com/photo-1635174815483-81657b67ec48?auto=format&fit=crop&w=2000&q=75") center 60%/cover no-repeat}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,42,34,.96) 0%,rgba(23,61,50,.88) 45%,rgba(23,61,50,.55) 100%),
+    radial-gradient(900px 500px at 85% 20%, rgba(182,154,97,.18), transparent 60%),
+    radial-gradient(700px 600px at 0% 100%, rgba(62,91,58,.7), transparent 60%);}
+  .fields{position:absolute;right:-120px;bottom:-60px;width:820px;opacity:.35;pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:60px;align-items:center}
+  .hero h1{color:var(--off);font-size:clamp(42px,5.6vw,74px);margin:20px 0 26px}
+  .hero h1 em{font-style:italic;color:var(--dourado-claro)}
+  .hero p.sub{font-size:19px;color:rgba(244,243,238,.82);max-width:600px;margin-bottom:38px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-card{background:rgba(244,243,238,.06);border:1px solid rgba(182,154,97,.35);border-radius:20px;padding:34px;backdrop-filter:blur(4px)}
+  .hero-card h3{color:var(--off);font-size:27px;margin-bottom:6px}
+  .hero-card .small{font-size:14px;color:rgba(244,243,238,.65);margin-bottom:22px}
+  .hero-card ul{list-style:none;display:grid;gap:16px}
+  .hero-card li{display:flex;gap:14px;font-size:15px;color:rgba(244,243,238,.88)}
+  .hero-card li i{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(182,154,97,.18);color:var(--dourado-claro);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+  .scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,243,238,.5)}
+
+  /* CONTEXTO */
+  .contexto{background:var(--off);padding:90px 0}
+  .ctx-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:70px;align-items:start}
+  .ctx-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .ctx-card{background:#fff;border:1px solid var(--areia);border-radius:var(--r);padding:26px}
+  .ctx-card h4{font-family:var(--serif);font-size:23px;color:var(--verde);margin-bottom:8px;font-weight:600}
+  .ctx-card p{font-size:15px;color:var(--grafite-2)}
+  .ctx-card.data{background:var(--verde);border-color:var(--verde)}
+  .ctx-card.data .num{font-family:var(--serif);font-size:58px;line-height:1;color:var(--dourado-claro);font-weight:600}
+  .ctx-card.data p{color:rgba(244,243,238,.8)}
+  .ctx-card.data .src{font-size:11.5px;color:rgba(244,243,238,.5);margin-top:10px}
+
+  /* DORES */
+  .dores{background:var(--areia)}
+  .dores-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+  .dores-head .hint{font-size:14px;color:var(--grafite-2);max-width:300px;border-left:2px solid var(--dourado);padding-left:16px}
+  .dor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .dor{position:relative;background:var(--off);border:1.5px solid transparent;border-radius:var(--r);padding:30px 28px 26px;cursor:pointer;transition:.25s;text-align:left;font:inherit;color:inherit}
+  .dor:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(23,61,50,.12)}
+  .dor .n{font-family:var(--serif);font-size:15px;color:var(--dourado);font-weight:700;letter-spacing:.1em}
+  .dor h3{font-size:25px;margin:10px 0 10px}
+  .dor p{font-size:15px;color:var(--grafite-2)}
+  .dor .tag{display:inline-block;margin-top:18px;font-size:12.5px;font-weight:700;color:var(--verde);opacity:.55;transition:.25s}
+  .dor.on{border-color:var(--dourado);background:#fff}
+  .dor.on .tag{opacity:1;color:var(--dourado)}
+  .dor.on::after{content:"✓";position:absolute;top:22px;right:22px;width:28px;height:28px;border-radius:50%;background:var(--dourado);color:var(--verde);display:grid;place-items:center;font-weight:700;font-size:14px}
+  .dores-foot{margin-top:46px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;background:var(--verde);border-radius:20px;padding:34px 40px;color:var(--off)}
+  .dores-foot p{font-family:var(--serif);font-size:25px;max-width:680px;line-height:1.3}
+  .dores-foot p b{color:var(--dourado-claro);font-weight:600}
+  #selCount{font-family:var(--sans);font-size:13px;color:var(--dourado-claro);display:block;margin-top:6px;letter-spacing:.04em}
+
+  /* MANIFESTO */
+  .manifesto{background:var(--verde) url("https://images.unsplash.com/photo-1525858628969-2c3e8d8e1b42?auto=format&fit=crop&w=2000&q=75") center/cover fixed;color:var(--off);text-align:center;padding:120px 0;position:relative;overflow:hidden}
+  .manifesto::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0%, rgba(182,154,97,.25), transparent 70%),rgba(15,42,34,.84)}
+  .manifesto .wrap{position:relative}
+  .manifesto h2{color:var(--off);font-size:clamp(38px,5vw,66px);max-width:900px;margin:18px auto 24px}
+  .manifesto h2 em{color:var(--dourado-claro)}
+  .manifesto p{color:rgba(244,243,238,.75);font-size:19px;max-width:700px;margin:0 auto}
+  .divider{width:70px;height:1.5px;background:var(--dourado);margin:0 auto}
+
+  /* SOLUÇÕES */
+  .sol-wrap{display:grid;grid-template-columns:330px 1fr;gap:50px;margin-top:50px}
+  .tabs{display:flex;flex-direction:column;gap:6px}
+  .tab{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:12px;border:0;background:none;text-align:left;font:inherit;font-weight:700;font-size:16px;color:var(--grafite-2);cursor:pointer;transition:.2s}
+  .tab span{font-family:var(--serif);color:var(--dourado);font-size:18px}
+  .tab:hover{background:var(--areia)}
+  .tab.on{background:var(--verde);color:var(--off)}
+  .panel{display:none;background:#fff;border:1px solid var(--areia);border-radius:20px;padding:44px;animation:fade .35s}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .panel h3{font-size:36px;margin-bottom:10px}
+  .panel .p-lead{color:var(--grafite-2);margin-bottom:28px;max-width:560px}
+  .panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .panel li{padding:16px 18px;border-radius:10px;background:var(--off);font-weight:600;font-size:15px;display:flex;gap:12px;align-items:center}
+  .panel li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dourado);flex:none}
+  .panel .p-foot{margin-top:26px;font-size:13.5px;color:var(--grafite-2);font-style:italic}
+
+  /* AGRO */
+  .agro{background:var(--grafite);color:var(--off);position:relative;overflow:hidden}
+  .agro h2{color:var(--off)}
+  .agro .lead{color:rgba(244,243,238,.7)}
+  .chain{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:56px;position:relative}
+  .chain::before{content:"";position:absolute;top:34px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,var(--dourado),transparent)}
+  .elo{position:relative;text-align:left}
+  .elo .dot{width:68px;height:68px;border-radius:50%;background:var(--grafite);border:1.5px solid var(--dourado);display:grid;place-items:center;margin-bottom:22px}
+  .elo .dot svg{width:30px;height:30px;stroke:var(--dourado-claro);fill:none;stroke-width:1.5}
+  .elo h4{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--off);margin-bottom:10px;line-height:1.15}
+  .elo p{font-size:14.5px;color:rgba(244,243,238,.65)}
+  .elo .need{display:block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado);font-weight:700}
+
+  /* INDIVIDUALIDADE */
+  .indiv-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .quote{background:var(--verde);border-radius:24px;padding:54px;color:var(--off);position:relative}
+  .quote::before{content:"“";position:absolute;top:-10px;left:34px;font-family:var(--serif);font-size:150px;color:var(--dourado);line-height:1}
+  .quote p{font-family:var(--serif);font-size:30px;line-height:1.3;margin-top:30px}
+  .quote .who{margin-top:30px;display:flex;align-items:center;gap:16px}
+  .quote .avatar{width:56px;height:56px;border-radius:50%;background:var(--dourado);color:var(--verde);display:grid;place-items:center;font-family:var(--serif);font-size:24px;font-weight:700}
+  .quote .who b{display:block}
+  .quote .who span{font-size:13.5px;color:rgba(244,243,238,.65)}
+  .why{display:grid;gap:22px;margin-top:34px}
+  .why > div{display:grid;grid-template-columns:48px 1fr;gap:18px}
+  .why .ic{width:48px;height:48px;border-radius:12px;background:var(--areia);display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--verde)}
+  .why h4{font-size:17px;color:var(--verde);margin-bottom:3px}
+  .why p{font-size:15px;color:var(--grafite-2)}
+
+  /* PROCESSO */
+  .processo{background:var(--areia)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px;counter-reset:s}
+  .step{background:var(--off);border-radius:var(--r);padding:32px 26px;border-top:3px solid var(--dourado)}
+  .step .sn{font-family:var(--serif);font-size:48px;color:var(--dourado);line-height:1;font-weight:600}
+  .step h4{font-family:var(--serif);font-size:25px;color:var(--verde);margin:14px 0 8px;font-weight:600}
+  .step p{font-size:15px;color:var(--grafite-2)}
+
+  /* FORM */
+  .contato{background:linear-gradient(rgba(15,42,34,.93),rgba(23,61,50,.95)),url("https://images.unsplash.com/photo-1786691663102-abc2ff5e9b5a?auto=format&fit=crop&w=2000&q=75") center/cover;color:var(--off)}
+  .form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+  .contato h2{color:var(--off)}
+  .contato .lead{color:rgba(244,243,238,.75)}
+  .contact-list{list-style:none;margin-top:36px;display:grid;gap:16px}
+  .contact-list a:hover{color:var(--dourado-claro)}
+  .contact-list li{display:flex;gap:14px;align-items:center;font-size:15.5px;color:rgba(244,243,238,.85)}
+  .contact-list i{width:40px;height:40px;border-radius:50%;border:1px solid rgba(182,154,97,.5);display:grid;place-items:center;font-style:normal;color:var(--dourado-claro);font-size:15px}
+  .ph{background:rgba(182,154,97,.18);padding:1px 7px;border-radius:5px;font-size:13.5px}
+  form{background:var(--off);color:var(--grafite);border-radius:22px;padding:40px}
+  .progress{display:flex;gap:8px;margin-bottom:26px}
+  .progress span{flex:1;height:4px;border-radius:4px;background:var(--areia)}
+  .progress span.on{background:var(--dourado)}
+  .fstep{display:none}
+  .fstep.on{display:block;animation:fade .3s}
+  .fstep h3{font-size:28px;margin-bottom:4px}
+  .fstep .fs-sub{font-size:14.5px;color:var(--grafite-2);margin-bottom:22px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:13px;font-weight:700;color:var(--verde);margin:0 0 6px}
+  .field{margin-bottom:16px}
+  input,select,textarea{width:100%;padding:13px 15px;border-radius:10px;border:1.5px solid var(--areia);background:#fff;font:inherit;font-size:15px;color:var(--grafite);transition:.2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--dourado)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:9px 14px;border-radius:999px;border:1.5px solid var(--areia);background:#fff;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--grafite-2);transition:.2s}
+  .chip.on{background:var(--verde);border-color:var(--verde);color:var(--off)}
+  .f-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+  .f-back{background:none;border:0;font:inherit;font-weight:700;color:var(--grafite-2);cursor:pointer}
+  .f-note{font-size:12px;color:var(--grafite-2);margin-top:16px}
+  .done{text-align:center;padding:20px 0}
+  .done .check{width:70px;height:70px;border-radius:50%;background:var(--dourado);color:var(--verde);display:grid;place-items:center;font-size:32px;margin:0 auto 20px;font-weight:700}
+  .summary{text-align:left;background:#fff;border:1px solid var(--areia);border-radius:12px;padding:18px 20px;margin-top:20px;font-size:14px;white-space:pre-line}
+
+  /* FOOTER */
+  footer{background:#0F2A22;color:rgba(244,243,238,.6);padding:60px 0 34px;font-size:14px}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:40px;border-bottom:1px solid rgba(244,243,238,.1)}
+  footer h5{color:var(--dourado-claro);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer a:hover{color:var(--dourado-claro)}
+  .legal{padding-top:26px;font-size:12px;line-height:1.7;color:rgba(244,243,238,.45)}
+
+  .wa{position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.25s}
+  .wa:hover{transform:scale(1.08)}
+  .wa svg{width:30px;height:30px;fill:#fff}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s, transform .8s}
+  .reveal.in{opacity:1;transform:none}
+
+
+  .ctx-photo{margin-top:30px;height:260px;border-radius:18px;background-size:cover;background-position:center;box-shadow:0 20px 50px rgba(23,61,50,.18)}
+  .panel{padding:0 0 40px;overflow:hidden}
+  .panel>*:not(.panel-img){margin-left:44px;margin-right:44px}
+  .panel-img{height:210px;background-size:cover;background-position:center;margin-bottom:34px;position:relative}
+  .panel-img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(23,61,50,.35))}
+  .elo-img{height:150px;border-radius:12px;background-size:cover;background-position:center;margin-bottom:-34px;filter:saturate(.85)}
+  .elo .dot{position:relative;margin-left:16px;background:var(--grafite)}
+  .chain::before{top:184px}
+  .quote-wrap{position:relative;padding:0 0 70px 0}
+  .quote-photo{height:330px;border-radius:24px;background-size:cover;background-position:center;width:85%;margin-left:auto}
+  .quote-wrap .quote{margin-top:-170px;width:88%;padding:44px}
+  .quote-wrap .quote p{font-size:26px}
+  @media (max-width:620px){.panel>*:not(.panel-img){margin-left:24px;margin-right:24px}.quote-wrap .quote{width:100%}.quote-photo{width:100%}}
+  @media (max-width:980px){
+    section{padding:80px 0}
+    .menu{display:none}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:84px;left:0;right:0;background:var(--verde);padding:24px;gap:18px}
+    .burger{display:block}
+    .hero-grid,.ctx-grid,.sol-wrap,.indiv-grid,.form-grid,.f-grid{grid-template-columns:1fr}
+    .dor-grid{grid-template-columns:1fr 1fr}
+    .chain{grid-template-columns:1fr 1fr}
+    .chain::before{display:none}
+    .steps{grid-template-columns:1fr 1fr}
+    .tabs{flex-direction:row;overflow-x:auto}
+    .tab{white-space:nowrap}
+  }
+  @media (max-width:620px){
+    .dor-grid,.ctx-cards,.steps,.chain,.panel ul,.row{grid-template-columns:1fr}
+    .panel,form,.quote{padding:28px}
+    .dores-foot{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo"><svg class="logo-svg" role="img" aria-label="AMS Negócios" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 150"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3CD9A"/><stop offset=".5" stop-color="#B69A61"/><stop offset="1" stop-color="#8E7440"/></linearGradient></defs><g transform="translate(10,15)">
+  <g fill="none" stroke="url(#gd)">
+    <path d="M60 3 L117 60 L60 117 L3 60Z" stroke-width="2.4"/>
+    <path d="M60 12 L108 60 L60 108 L12 60Z" stroke-width="0.9" opacity=".55"/>
+    <g stroke-width="1.15" stroke-linecap="round" opacity=".95"><path d="M60 63 Q43 66.5 22 70" /><path d="M60 63 Q47 70.5 30 78" /><path d="M60 63 Q51 74.5 38 86" /><path d="M60 63 Q55 78.5 46 94" /><path d="M60 63 Q59 82.5 54 102" /><path d="M60 63 Q60 84.5 60 106" /><path d="M60 63 Q61 82.5 66 102" /><path d="M60 63 Q65 78.5 74 94" /><path d="M60 63 Q69 74.5 82 86" /><path d="M60 63 Q73 70.5 90 78" /><path d="M60 63 Q77 66.5 98 70" /></g>
+    <path d="M24 63 H96" stroke-width="1.3"/>
+    <path d="M60 60 V24" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g fill="url(#gd)"><ellipse cx="66" cy="51" rx="2.7" ry="5.8" transform="rotate(36 66 51)"/><ellipse cx="54" cy="51" rx="2.7" ry="5.8" transform="rotate(-36 54 51)"/><ellipse cx="66" cy="42" rx="2.7" ry="5.8" transform="rotate(36 66 42)"/><ellipse cx="54" cy="42" rx="2.7" ry="5.8" transform="rotate(-36 54 42)"/><ellipse cx="66" cy="33" rx="2.7" ry="5.8" transform="rotate(36 66 33)"/><ellipse cx="54" cy="33" rx="2.7" ry="5.8" transform="rotate(-36 54 33)"/><ellipse cx="60" cy="23" rx="2.6" ry="5.6"/></g></g><path d="M215.41 90.90Q215.78 90.90 215.78 91.45Q215.78 92 215.41 92Q212.65 92 209.75 91.82Q206.86 91.63 204.19 91.63Q201.15 91.63 198.90 91.82Q196.64 92 193.88 92Q193.52 92 193.52 91.45Q193.52 90.90 193.88 90.90Q198.02 90.90 198.85 89.42Q199.68 87.95 197.47 83.63L190.48 69.46L168.22 69.46L163.80 79.40Q161.41 85.01 163.66 87.95Q165.92 90.90 171.34 90.90Q171.80 90.90 171.80 91.45Q171.80 92 171.34 92Q168.58 92 166.28 91.82Q163.98 91.63 160.49 91.63Q156.99 91.63 154.92 91.82Q152.85 92 149.82 92Q149.45 92 149.45 91.45Q149.45 90.90 149.82 90.90Q152.30 90.90 154.09 89.88Q155.89 88.87 157.64 86.16Q159.38 83.44 161.50 78.57L181.28 33.95Q181.46 33.67 182.11 33.67Q182.75 33.67 182.84 33.95L205.38 79.40Q207.50 83.81 209.16 86.34Q210.81 88.87 212.28 89.88Q213.76 90.90 215.41 90.90M169.23 67.16L189.38 67.16L178.80 45.63L169.23 67.16M238.27 80.87L239.10 41.31Q235.88 35.60 230.91 35.60Q230.63 35.60 230.63 35.05Q230.63 34.50 230.91 34.50Q232.66 34.50 234.63 34.59Q236.61 34.68 237.99 34.68Q240.02 34.68 241.63 34.59Q243.24 34.50 244.16 34.50Q245.44 34.50 246.13 35.37Q246.82 36.25 248.39 39.28L268.63 78.94L286.94 36.80Q287.49 35.60 288.13 35.05Q288.78 34.50 289.70 34.50Q290.52 34.50 291.49 34.59Q292.46 34.68 293.84 34.68Q296.60 34.68 298.53 34.59Q300.46 34.50 302.30 34.50Q302.58 34.50 302.58 35.05Q302.58 35.60 302.30 35.60Q298.07 35.60 296.04 37.17Q294.02 38.73 294.20 42.50L296.23 84.55Q296.41 87.22 296.92 88.60Q297.42 89.98 298.94 90.44Q300.46 90.90 303.40 90.90Q303.59 90.90 303.59 91.45Q303.59 92 303.40 92Q301.01 92 298.07 91.91Q295.12 91.82 291.90 91.82Q288.68 91.82 285.88 91.91Q283.07 92 280.77 92Q280.59 92 280.59 91.45Q280.59 90.90 280.77 90.90Q285.19 90.90 286.48 89.70Q287.76 88.50 287.49 84.55L285.65 45.36L266.05 91.36Q265.96 91.72 265.32 91.72Q264.67 91.72 264.49 91.36L241.49 45.91L240.66 80.87Q240.57 85.74 242.55 88.32Q244.52 90.90 248.48 90.90Q248.76 90.90 248.76 91.45Q248.76 92 248.48 92Q246.46 92 244.34 91.91Q242.22 91.82 239.56 91.82Q236.80 91.82 234.54 91.91Q232.29 92 230.26 92Q229.99 92 229.99 91.45Q229.99 90.90 230.26 90.90Q234.04 90.90 236.11 88.32Q238.18 85.74 238.27 80.87M332.70 44.34Q332.70 47.93 334.54 50.55Q336.38 53.18 339.28 55.29Q342.18 57.41 345.40 59.43Q348.89 61.55 352.07 63.94Q355.24 66.33 357.31 69.41Q359.38 72.50 359.38 76.91Q359.38 81.70 356.90 85.33Q354.41 88.96 350.04 91.03Q345.67 93.10 339.78 93.10Q337.30 93.10 334.59 92.64Q331.87 92.18 329.53 91.36Q327.18 90.53 325.71 89.61Q325.34 89.33 325.11 88.96Q324.88 88.60 324.79 87.86L324.24 73.97Q324.24 73.78 324.24 73.60Q324.42 73.51 324.70 73.42Q325.16 73.42 325.25 73.78Q326.35 76.54 327.87 79.63Q329.39 82.71 331.41 85.28Q333.44 87.86 336.06 89.47Q338.68 91.08 342.08 91.08Q344.48 91.08 346.59 90.25Q348.71 89.42 350.09 87.35Q351.47 85.28 351.47 81.70Q351.47 77.37 349.49 74.29Q347.51 71.21 344.48 68.91Q341.44 66.61 338.13 64.58Q334.91 62.47 331.96 60.26Q329.02 58.05 327.13 55.15Q325.25 52.26 325.25 48.12Q325.25 43.06 328.01 39.84Q330.77 36.62 335.05 35.05Q339.32 33.49 343.83 33.49Q346.87 33.49 350 34.04Q353.12 34.59 355.33 35.60Q356.16 35.88 356.44 36.34Q356.71 36.80 356.71 37.35L356.90 49.77Q356.90 50.14 356.48 50.23Q356.07 50.32 355.88 50.05Q355.42 48.67 354.50 46.23Q353.58 43.79 351.93 41.31Q350.27 38.82 347.79 37.08Q345.30 35.33 341.72 35.33Q338.96 35.33 336.93 36.43Q334.91 37.54 333.80 39.51Q332.70 41.49 332.70 44.34" fill="url(#gd)"/><rect x="153" y="106" width="150.2" height="0.9" fill="url(#gd)" opacity=".8"/><path d="M155.99 128L154.19 128L154.19 115.76L155.99 115.76L162.02 124.86L162.02 115.76L163.82 115.76L163.82 128L162.02 128L155.99 118.90L155.99 128M183.02 128L175.20 128L175.20 115.76L183.02 115.76L183.02 117.43L176.98 117.43L176.98 120.87L182 120.87L182 122.54L176.98 122.54L176.98 126.33L183.02 126.33L183.02 128M199.07 128.25Q197.83 128.25 196.80 127.83Q195.76 127.40 195 126.57Q194.23 125.75 193.81 124.57Q193.38 123.38 193.38 121.88Q193.38 119.90 194.10 118.48Q194.83 117.05 196.11 116.28Q197.39 115.51 199.07 115.51Q201.23 115.51 202.51 116.52Q203.80 117.52 204.27 119.29L202.47 119.61Q202.09 118.51 201.26 117.86Q200.43 117.20 199.17 117.20Q197.87 117.19 197.01 117.77Q196.14 118.36 195.71 119.42Q195.28 120.48 195.27 121.88Q195.26 123.28 195.69 124.33Q196.13 125.38 197 125.97Q197.87 126.56 199.17 126.56Q200.21 126.58 200.97 126.18Q201.72 125.77 202.16 124.99Q202.60 124.21 202.73 123.07L200.35 123.07L200.35 121.64L204.62 121.64Q204.63 121.80 204.64 122.05Q204.65 122.30 204.65 122.36Q204.65 124.06 204 125.40Q203.34 126.73 202.09 127.49Q200.84 128.25 199.07 128.25M222.47 111.42L221.26 114.40L219.87 114.40L221.08 111.42L222.47 111.42M220.46 128.25Q218.62 128.25 217.33 127.45Q216.04 126.65 215.36 125.21Q214.67 123.78 214.67 121.88Q214.67 119.98 215.36 118.55Q216.04 117.11 217.33 116.31Q218.62 115.50 220.46 115.50Q222.29 115.50 223.58 116.31Q224.88 117.11 225.56 118.55Q226.24 119.98 226.24 121.88Q226.24 123.78 225.56 125.21Q224.88 126.65 223.58 127.45Q222.29 128.25 220.46 128.25M220.46 126.56Q221.76 126.58 222.62 125.99Q223.49 125.40 223.92 124.34Q224.35 123.28 224.35 121.88Q224.35 120.48 223.92 119.43Q223.49 118.38 222.62 117.79Q221.76 117.20 220.46 117.20Q219.16 117.18 218.30 117.77Q217.43 118.35 217 119.41Q216.57 120.48 216.56 121.88Q216.55 123.28 216.98 124.33Q217.42 125.38 218.29 125.97Q219.16 126.56 220.46 126.56M242.05 128.25Q240.21 128.25 238.92 127.45Q237.63 126.65 236.94 125.21Q236.26 123.78 236.26 121.88Q236.26 119.98 236.94 118.55Q237.63 117.11 238.92 116.31Q240.21 115.50 242.05 115.50Q244.17 115.50 245.55 116.58Q246.94 117.65 247.49 119.46L245.69 119.94Q245.33 118.66 244.42 117.93Q243.50 117.20 242.05 117.20Q240.75 117.20 239.88 117.78Q239.01 118.37 238.58 119.42Q238.14 120.48 238.14 121.88Q238.13 123.28 238.57 124.34Q239.01 125.39 239.88 125.98Q240.75 126.56 242.05 126.56Q243.50 126.56 244.42 125.83Q245.33 125.09 245.69 123.82L247.49 124.30Q246.94 126.11 245.55 127.18Q244.17 128.25 242.05 128.25M260.31 128L258.53 128L258.53 115.76L260.31 115.76L260.31 128M276.96 128.25Q275.13 128.25 273.84 127.45Q272.54 126.65 271.86 125.21Q271.18 123.78 271.18 121.88Q271.18 119.98 271.86 118.55Q272.54 117.11 273.84 116.31Q275.13 115.50 276.96 115.50Q278.79 115.50 280.09 116.31Q281.38 117.11 282.06 118.55Q282.74 119.98 282.74 121.88Q282.74 123.78 282.06 125.21Q281.38 126.65 280.09 127.45Q278.79 128.25 276.96 128.25M276.96 126.56Q278.26 126.58 279.13 125.99Q279.99 125.40 280.42 124.34Q280.86 123.28 280.86 121.88Q280.86 120.48 280.42 119.43Q279.99 118.38 279.13 117.79Q278.26 117.20 276.96 117.20Q275.66 117.18 274.80 117.77Q273.94 118.35 273.50 119.41Q273.07 120.48 273.06 121.88Q273.05 123.28 273.49 124.33Q273.92 125.38 274.79 125.97Q275.66 126.56 276.96 126.56M297.88 128.25Q296.56 128.25 295.50 127.80Q294.45 127.35 293.76 126.50Q293.08 125.65 292.87 124.49L294.73 124.21Q295.01 125.33 295.90 125.96Q296.79 126.58 297.98 126.58Q298.72 126.58 299.34 126.35Q299.96 126.11 300.34 125.68Q300.72 125.24 300.72 124.63Q300.72 124.29 300.60 124.04Q300.49 123.78 300.29 123.59Q300.09 123.40 299.81 123.26Q299.52 123.12 299.18 123.02L296.04 122.09Q295.59 121.96 295.11 121.74Q294.63 121.52 294.24 121.17Q293.84 120.82 293.60 120.29Q293.35 119.77 293.35 119.02Q293.35 117.89 293.93 117.11Q294.51 116.32 295.51 115.92Q296.50 115.51 297.74 115.51Q298.98 115.53 299.96 115.96Q300.94 116.38 301.59 117.18Q302.24 117.97 302.49 119.10L300.58 119.42Q300.46 118.73 300.04 118.24Q299.62 117.74 299.02 117.47Q298.42 117.20 297.71 117.20Q297.03 117.18 296.47 117.40Q295.90 117.62 295.56 118.02Q295.23 118.42 295.23 118.94Q295.23 119.45 295.53 119.76Q295.82 120.08 296.26 120.26Q296.70 120.44 297.13 120.56L299.39 121.20Q299.82 121.32 300.36 121.52Q300.90 121.72 301.40 122.08Q301.91 122.43 302.24 123.02Q302.57 123.61 302.57 124.51Q302.57 125.43 302.20 126.13Q301.82 126.84 301.17 127.31Q300.52 127.78 299.67 128.02Q298.82 128.25 297.88 128.25" fill="#F4F3EE"/></svg></a>
+    <nav class="menu" id="menu">
+      <a href="#desafios">Desafios</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#agro">AMS Agro</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a href="#contato" class="btn btn-gold">Fale com um especialista</a>
+    </nav>
+    <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="fields" viewBox="0 0 800 500" aria-hidden="true">
+    <g fill="none" stroke="#B69A61" stroke-width="1">
+      <path d="M0 420 C200 360 400 380 800 250"/>
+      <path d="M0 440 C200 380 420 400 800 280" opacity=".85"/>
+      <path d="M0 460 C200 400 440 420 800 310" opacity=".7"/>
+      <path d="M0 480 C200 420 460 440 800 340" opacity=".55"/>
+      <path d="M0 500 C200 440 480 460 800 370" opacity=".4"/>
+      <path d="M60 500 C260 300 520 260 800 120" opacity=".5"/>
+      <path d="M140 500 C330 320 560 290 800 170" opacity=".35"/>
+      <path d="M220 500 C400 340 600 320 800 215" opacity=".25"/>
+      <circle cx="640" cy="120" r="46" opacity=".6"/>
+      <circle cx="640" cy="120" r="70" opacity=".25"/>
+    </g>
+  </svg>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="kicker">AMS Negócios · Inteligência financeira para o agro</span>
+      <h1>Seu negócio tem potencial para crescer. <em>Sua estrutura financeira está preparada?</em></h1>
+      <p class="sub">No agro, as oportunidades não esperam. A AMS entende a realidade da sua operação e estrutura alternativas de crédito e capital para sustentar o ciclo, reorganizar passivos e viabilizar novos investimentos.</p>
+      <div class="cta-row">
+        <a href="#contato" class="btn btn-gold">Quero estruturar minha operação <span class="arrow">→</span></a>
+        <a href="#desafios" class="btn btn-ghost">Identifique seu desafio</a>
+      </div>
+    </div>
+    <aside class="hero-card reveal">
+      <h3>Atendimento individual, do início ao fim</h3>
+      <p class="small">Aqui você não vira um número de protocolo.</p>
+      <ul>
+        <li><i>1</i><span>Você fala direto com quem vai desenhar a sua operação.</span></li>
+        <li><i>2</i><span>Entendemos o seu ciclo de safra, caixa e garantias antes de propor qualquer caminho.</span></li>
+        <li><i>3</i><span>Levamos sua empresa a parceiros financeiros que fazem sentido para o seu perfil.</span></li>
+        <li><i>4</i><span>Acompanhamos cada etapa até a operação sair do papel.</span></li>
+      </ul>
+    </aside>
+  </div>
+  <div class="scroll-hint">role para baixo</div>
+</section>
+
+<!-- CONTEXTO 2027 -->
+<section class="contexto">
+  <div class="wrap ctx-grid">
+    <div class="reveal">
+      <span class="kicker">O cenário para 2027</span>
+      <h2>O crédito mudou. A forma de buscá-lo também precisa mudar.</h2>
+      <p class="lead">Os bancos estão mais seletivos, o capital está mais caro e as garantias pedidas aumentaram. Quem produz bem, mas depende de uma linha só, fica exposto.</p>
+      <div class="ctx-photo" style="background-image:url('https://images.unsplash.com/photo-1794418096381-0d5e98d41867?auto=format&fit=crop&w=900&q=75')"></div>
+    </div>
+    <div class="ctx-cards reveal">
+      <div class="ctx-card data">
+        <div class="num">8,8%</div>
+        <p>foi a inadimplência no agronegócio no 1º trimestre de 2026. Com isso, os bancos ficaram mais rigorosos na hora de conceder crédito.</p>
+        <div class="src">Fonte: Serasa Experian, 2026</div>
+      </div>
+      <div class="ctx-card">
+        <h4>Mais seletividade</h4>
+        <p>Os limites bancários ficaram mais curtos e as análises, mais lentas, justo nos momentos em que o ciclo do agro não pode esperar.</p>
+      </div>
+      <div class="ctx-card">
+        <h4>Capital mais caro</h4>
+        <p>Com o custo do dinheiro alto, uma operação mal estruturada consome a margem da safra inteira.</p>
+      </div>
+      <div class="ctx-card">
+        <h4>Novas alternativas</h4>
+        <p>CPR, CRA, Fiagro e notas comerciais ampliaram o acesso a funding além do balcão do banco, para quem sabe estruturar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DORES -->
+<section class="dores" id="desafios">
+  <div class="wrap">
+    <div class="dores-head reveal">
+      <div>
+        <span class="kicker">Diagnóstico rápido</span>
+        <h2>Sua empresa está enfrentando<br>algum destes desafios?</h2>
+      </div>
+      <p class="hint">Toque nos desafios que fazem parte da sua realidade. Eles já seguem preenchidos no seu pedido de contato.</p>
+    </div>
+    <div class="dor-grid">
+      <button class="dor reveal" data-dor="Banco não atende a necessidade de crédito">
+        <span class="n">01</span><h3>O banco não consegue atender a sua necessidade?</h3>
+        <p>Sua empresa tem capacidade operacional, mas não acessa recursos nas condições adequadas.</p><span class="tag">Isso é comigo</span>
+      </button>
+      <button class="dor reveal" data-dor="Fluxo de caixa pressionado / capital de giro">
+        <span class="n">02</span><h3>O fluxo de caixa está pressionado?</h3>
+        <p>Insumos, fornecedores, produção e comercialização vencem antes de a receita da safra entrar.</p><span class="tag">Isso é comigo</span>
+      </button>
+      <button class="dor reveal" data-dor="Endividamento elevado / reorganizar passivos">
+        <span class="n">03</span><h3>O endividamento ficou pesado demais?</h3>
+        <p>Vencimentos concentrados e dívidas caras tiram o fôlego para operar e planejar.</p><span class="tag">Isso é comigo</span>
+      </button>
+      <button class="dor reveal" data-dor="Garantias que não viram crédito">
+        <span class="n">04</span><h3>Tem garantias, mas elas não viram crédito?</h3>
+        <p>Terras, safra e recebíveis estão ali, mas a estrutura atual não aproveita o potencial desses ativos.</p><span class="tag">Isso é comigo</span>
+      </button>
+      <button class="dor reveal" data-dor="Garantias excessivas exigidas">
+        <span class="n">05</span><h3>Estão pedindo garantias demais?</h3>
+        <p>Operações que comprometem mais patrimônio do que o risco justifica e travam seus próximos passos.</p><span class="tag">Isso é comigo</span>
+      </button>
+      <button class="dor reveal" data-dor="Capital para expansão sem sufocar o caixa">
+        <span class="n">06</span><h3>Quer crescer sem sufocar o caixa?</h3>
+        <p>Comprar área, máquinas, armazenagem ou outra empresa exige uma estrutura feita para a expansão.</p><span class="tag">Isso é comigo</span>
+      </button>
+    </div>
+    <div class="dores-foot reveal">
+      <p>Seja qual for o desafio, o primeiro passo é o mesmo: <b>entender a realidade financeira da sua empresa</b> antes de propor qualquer caminho.<span id="selCount"></span></p>
+      <a href="#contato" class="btn btn-gold">Quero conversar com a AMS <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="wrap reveal">
+    <div class="divider"></div>
+    <h2>O seu negócio precisa de capital. <em>Não de mais obstáculos.</em></h2>
+    <p>A AMS não vende empréstimo de prateleira. Desenhamos a estrutura financeira certa para cada operação e conectamos sua empresa a quem pode financiá-la.</p>
+  </div>
+</section>
+
+<!-- SOLUÇÕES -->
+<section id="solucoes">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Soluções financeiras</span>
+      <h2>Cada necessidade pede uma estrutura diferente.</h2>
+      <p class="lead">Conhecemos os instrumentos do mercado e escolhemos o que se encaixa no perfil, no ciclo e nos objetivos da sua empresa.</p>
+    </div>
+    <div class="sol-wrap reveal">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-p="p1"><span>01</span>Crédito e capital de giro</button>
+        <button class="tab" data-p="p2"><span>02</span>Estruturas para o agro</button>
+        <button class="tab" data-p="p3"><span>03</span>Mercado de capitais</button>
+        <button class="tab" data-p="p4"><span>04</span>Reestruturação de passivos</button>
+        <button class="tab" data-p="p5"><span>05</span>Projetos de expansão</button>
+      </div>
+      <div>
+        <div class="panel on" id="p1">
+          <div class="panel-img" style="background-image:url('https://images.unsplash.com/photo-1704785119987-1d255fecb1a1?auto=format&fit=crop&w=1100&q=75&h=420')"></div>
+          <h3>Crédito e capital de giro</h3>
+          <p class="p-lead">Fôlego para atravessar o ciclo produtivo sem descasar pagamentos e recebimentos.</p>
+          <ul><li>Capital de giro empresarial</li><li>Antecipação de recebíveis</li><li>Operações com garantias</li><li>Financiamento de estoques</li></ul>
+          <p class="p-foot">Para quem precisa de caixa no ritmo da operação.</p>
+        </div>
+        <div class="panel" id="p2">
+          <div class="panel-img" style="background-image:url('https://images.unsplash.com/photo-1779043152010-3591365838aa?auto=format&fit=crop&w=1100&q=75&h=420')"></div>
+          <h3>Estruturas financeiras para o agro</h3>
+          <p class="p-lead">Instrumentos criados para a realidade do campo e de toda a cadeia.</p>
+          <ul><li>CPR e operações lastreadas em recebíveis</li><li>CRA</li><li>Estruturas para cadeia de fornecedores</li><li>Financiamento de produção e comercialização</li></ul>
+          <p class="p-foot">A safra, os contratos e os recebíveis passam a trabalhar a favor do seu crédito.</p>
+        </div>
+        <div class="panel" id="p3">
+          <div class="panel-img" style="background-image:url('https://images.unsplash.com/photo-1703850827351-a1be4d85a095?auto=format&fit=crop&w=1100&q=75&h=420')"></div>
+          <h3>Mercado de capitais</h3>
+          <p class="p-lead">Acesso a funding além dos bancos tradicionais, via investidores e fundos.</p>
+          <ul><li>Nota Comercial</li><li>Debêntures</li><li>Estruturação de operações de dívida</li><li>Conexão com investidores e Fiagros</li></ul>
+          <p class="p-foot">Para empresas que já superaram o tamanho do limite bancário.</p>
+        </div>
+        <div class="panel" id="p4">
+          <div class="panel-img" style="background-image:url('https://images.unsplash.com/photo-1720155390935-f49e18525eb9?auto=format&fit=crop&w=1100&q=75&h=420')"></div>
+          <h3>Reestruturação de passivos</h3>
+          <p class="p-lead">Reorganizar o endividamento para devolver previsibilidade e fôlego ao caixa.</p>
+          <ul><li>Alongamento de dívidas</li><li>Reorganização do endividamento</li><li>Substituição de estruturas caras</li><li>Readequação do perfil de vencimentos</li></ul>
+          <p class="p-foot">Para transformar pressão de curto prazo em um plano possível.</p>
+        </div>
+        <div class="panel" id="p5">
+          <div class="panel-img" style="background-image:url('https://images.unsplash.com/photo-1762291323534-b265fc616412?auto=format&fit=crop&w=1100&q=75&h=420')"></div>
+          <h3>Projetos de expansão</h3>
+          <p class="p-lead">Capital desenhado para crescer com planejamento, sem comprometer a operação atual.</p>
+          <ul><li>Investimentos em ativos</li><li>Expansão de unidades e armazenagem</li><li>Aquisições empresariais</li><li>Projetos de crescimento</li></ul>
+          <p class="p-foot">Para aproveitar a oportunidade quando ela aparece.</p>
+        </div>
+        <p style="font-size:13px;color:var(--grafite-2);margin-top:16px">As alternativas são avaliadas e estruturadas conforme o perfil da empresa, a viabilidade da operação e a disponibilidade dos parceiros financeiros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMS AGRO -->
+<section class="agro" id="agro">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">AMS Agro</span>
+      <h2>Inteligência financeira para quem<br>movimenta o agronegócio.</h2>
+      <p class="lead">Cada elo da cadeia tem um ciclo, um risco e uma necessidade. Falamos a língua de cada um.</p>
+    </div>
+    <div class="chain">
+      <div class="elo reveal">
+        <div class="elo-img" style="background-image:url('https://images.unsplash.com/photo-1635174815612-fd9636f70146?auto=format&fit=crop&w=600&q=75&h=400')"></div>
+        <div class="dot"><svg viewBox="0 0 24 24"><path d="M12 21V9M12 9c0-3 2-5 5-5 0 3-2 5-5 5zM12 13c0-3-2-5-5-5 0 3 2 5 5 5zM5 21h14"/></svg></div>
+        <h4>Produtores rurais e grupos agrícolas</h4>
+        <p>Do plantio à colheita, com o caixa alinhado ao calendário da safra.</p>
+        <span class="need">Custeio · investimento · reorganização</span>
+      </div>
+      <div class="elo reveal">
+        <div class="elo-img" style="background-image:url('https://images.unsplash.com/photo-1794418096381-0d5e98d41867?auto=format&fit=crop&w=600&q=75&h=400')"></div>
+        <div class="dot"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3zM9 20v-6h6v6"/></svg></div>
+        <h4>Revendas e distribuidores de insumos</h4>
+        <p>Vendem a prazo para o produtor e precisam financiar o estoque.</p>
+        <span class="need">Capital de giro · estoques</span>
+      </div>
+      <div class="elo reveal">
+        <div class="elo-img" style="background-image:url('https://images.unsplash.com/photo-1774655852740-7cbe1fd4ba02?auto=format&fit=crop&w=600&q=75&h=400')"></div>
+        <div class="dot"><svg viewBox="0 0 24 24"><path d="M3 17h13l5-5M3 12h9M3 7h13"/><circle cx="18" cy="17" r="0"/></svg></div>
+        <h4>Tradings e cerealistas</h4>
+        <p>Grande volume, margem apertada e uma necessidade constante de funding.</p>
+        <span class="need">Funding · recebíveis</span>
+      </div>
+      <div class="elo reveal">
+        <div class="elo-img" style="background-image:url('https://images.unsplash.com/photo-1782852580207-11c100a628e2?auto=format&fit=crop&w=600&q=75&h=400')"></div>
+        <div class="dot"><svg viewBox="0 0 24 24"><path d="M4 21V9l4-4 4 4v12M12 21V11l4-3 4 3v10M2 21h20"/></svg></div>
+        <h4>Cooperativas e armazenadoras</h4>
+        <p>Infraestrutura que exige investimento de longo prazo.</p>
+        <span class="need">Expansão · infraestrutura</span>
+      </div>
+      <div class="elo reveal">
+        <div class="elo-img" style="background-image:url('https://images.unsplash.com/photo-1794418096377-44e4c6c46fad?auto=format&fit=crop&w=600&q=75&h=400')"></div>
+        <div class="dot"><svg viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V7l8 4v10zM7 18h2M12 18h2M17 18h2"/></svg></div>
+        <h4>Indústrias e empresas do agro</h4>
+        <p>Operações maiores que pedem estruturas mais sofisticadas.</p>
+        <span class="need">Crédito estruturado · capitais</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDIVIDUALIDADE -->
+<section id="atendimento">
+  <div class="wrap indiv-grid">
+    <div class="quote-wrap reveal"><div class="quote-photo" style="background-image:url('https://images.unsplash.com/photo-1702898300015-024b72d06019?auto=format&fit=crop&w=900&q=75')"></div><div class="quote">
+      <p>Antes de falar de taxa ou de prazo, eu quero entender a sua fazenda, a sua empresa e o momento que você está vivendo. Só assim a operação faz sentido.</p>
+      <div class="who">
+        <div class="avatar">A</div>
+        <div><b>Antônio</b><span>Fundador · AMS Negócios</span></div>
+      </div>
+    </div></div>
+    <div class="reveal">
+      <span class="kicker">Por que a AMS</span>
+      <h2>Atendimento de boutique para decisões que pesam no seu patrimônio.</h2>
+      <div class="why">
+        <div><div class="ic">I</div><div><h4>Visão estratégica</h4><p>Primeiro entendemos a necessidade, depois propomos a operação. Nunca o contrário.</p></div></div>
+        <div><div class="ic">II</div><div><h4>Soluções sob medida</h4><p>Comparamos estruturas de crédito e capital até encontrar a que cabe no seu ciclo.</p></div></div>
+        <div><div class="ic">III</div><div><h4>Conexão com o mercado</h4><p>Aproximamos sua empresa de bancos, fundos e investidores alinhados ao seu perfil.</p></div></div>
+        <div><div class="ic">IV</div><div><h4>Presença do começo ao fim</h4><p>Uma pessoa de referência acompanha sua operação, sem call center e sem repasse.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="processo" id="processo">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Como trabalhamos</span>
+      <h2>Do diagnóstico à operação estruturada.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="sn">01</div><h4>Conversa inicial</h4><p>Ouvimos o momento da empresa, sem compromisso e com total sigilo.</p></div>
+      <div class="step reveal"><div class="sn">02</div><h4>Diagnóstico</h4><p>Analisamos o caixa, o endividamento, as garantias e o ciclo operacional.</p></div>
+      <div class="step reveal"><div class="sn">03</div><h4>Desenho da estrutura</h4><p>Definimos o instrumento e os parceiros mais adequados ao seu perfil.</p></div>
+      <div class="step reveal"><div class="sn">04</div><h4>Acompanhamento</h4><p>Conduzimos a negociação e seguimos com você até a liberação.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO / FORM -->
+<section class="contato" id="contato">
+  <div class="wrap form-grid">
+    <div class="reveal">
+      <span class="kicker">Fale com um especialista</span>
+      <h2>Vamos entender a necessidade financeira da sua empresa?</h2>
+      <p class="lead">Leva menos de 2 minutos. Um especialista da AMS analisa o seu perfil e retorna pessoalmente.</p>
+      <ul class="contact-list">
+        <li><i>☏</i><a href="https://wa.me/5511999285273?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20AMS%20Neg%C3%B3cios%20e%20gostaria%20de%20conversar%20com%20um%20especialista." target="_blank" rel="noopener">WhatsApp (11) 99928-5273</a></li>
+        <li><i>@</i><a href="mailto:antonio@amsintermediacao.com.br">antonio@amsintermediacao.com.br</a></li>
+        <li><i>⌂</i><span>Rua Werner Von Siemens, 111<br>São Paulo – SP · CEP 05069-900</span></li>
+      </ul>
+    </div>
+
+    <form id="leadForm" class="reveal" onsubmit="return false">
+      <div class="progress"><span class="on"></span><span></span><span></span></div>
+
+      <div class="fstep on" data-s="1">
+        <h3>Sobre a sua empresa</h3>
+        <p class="fs-sub">Etapa 1 de 3</p>
+        <div class="row">
+          <div class="field"><label for="nome">Nome</label><input id="nome" required placeholder="Seu nome"></div>
+          <div class="field"><label for="empresa">Empresa / Fazenda</label><input id="empresa" placeholder="Razão social ou nome"></div>
+        </div>
+        <div class="field"><label>Segmento de atuação</label>
+          <div class="chips" data-group="segmento">
+            <button type="button" class="chip">Produtor rural</button><button type="button" class="chip">Grupo agrícola</button><button type="button" class="chip">Revenda / distribuidor</button><button type="button" class="chip">Trading / cerealista</button><button type="button" class="chip">Cooperativa / armazém</button><button type="button" class="chip">Indústria do agro</button><button type="button" class="chip">Outro setor</button>
+          </div>
+        </div>
+        <div class="field"><label for="fat">Faturamento anual aproximado</label>
+          <select id="fat"><option value="">Selecione</option><option>Até R$ 10 milhões</option><option>R$ 10 a 50 milhões</option><option>R$ 50 a 200 milhões</option><option>Acima de R$ 200 milhões</option></select>
+        </div>
+      </div>
+
+      <div class="fstep" data-s="2">
+        <h3>Sobre a necessidade</h3>
+        <p class="fs-sub">Etapa 2 de 3</p>
+        <div class="field"><label>Desafios atuais <span style="font-weight:500;color:var(--grafite-2)">(trazidos do diagnóstico)</span></label>
+          <div class="chips" data-group="desafios" data-multi="1">
+            <button type="button" class="chip">Banco não atende a necessidade de crédito</button>
+            <button type="button" class="chip">Fluxo de caixa pressionado / capital de giro</button>
+            <button type="button" class="chip">Endividamento elevado / reorganizar passivos</button>
+            <button type="button" class="chip">Garantias que não viram crédito</button>
+            <button type="button" class="chip">Garantias excessivas exigidas</button>
+            <button type="button" class="chip">Capital para expansão sem sufocar o caixa</button>
+          </div>
+        </div>
+        <div class="field"><label for="valor">Valor estimado da operação</label>
+          <select id="valor"><option value="">Selecione</option><option>Até R$ 2 milhões</option><option>R$ 2 a 10 milhões</option><option>R$ 10 a 50 milhões</option><option>Acima de R$ 50 milhões</option></select>
+        </div>
+        <div class="field"><label for="obs">Conte em poucas palavras o seu momento</label><textarea id="obs" rows="3" placeholder="Ex.: preciso alongar dívidas que vencem na entressafra..."></textarea></div>
+      </div>
+
+      <div class="fstep" data-s="3">
+        <h3>Como falamos com você?</h3>
+        <p class="fs-sub">Etapa 3 de 3</p>
+        <div class="row">
+          <div class="field"><label for="tel">Telefone / WhatsApp</label><input id="tel" placeholder="(00) 00000-0000"></div>
+          <div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="voce@empresa.com.br"></div>
+        </div>
+        <div class="field"><label>Melhor horário</label>
+          <div class="chips" data-group="horario"><button type="button" class="chip">Manhã</button><button type="button" class="chip">Tarde</button><button type="button" class="chip">Noite</button></div>
+        </div>
+        <p class="f-note">Seus dados são tratados com sigilo e usados apenas para este atendimento, conforme a LGPD.</p>
+      </div>
+
+      <div class="fstep" data-s="4">
+        <div class="done">
+          <div class="check">✓</div>
+          <h3>Recebemos o seu contato</h3>
+          <p class="fs-sub">Envie o resumo abaixo pelo WhatsApp e um especialista da AMS retorna pessoalmente.</p>
+          <div class="summary" id="summary"></div>
+          <a id="waSend" class="btn btn-green" style="margin-top:20px" target="_blank" rel="noopener">Enviar pelo WhatsApp <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="f-nav" id="fnav">
+        <button type="button" class="f-back" id="back" style="visibility:hidden">← Voltar</button>
+        <button type="button" class="btn btn-green" id="next">Continuar <span class="arrow">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#" class="logo" style="margin-bottom:18px"><svg class="logo-svg foot" role="img" aria-label="AMS Negócios" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 150"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3CD9A"/><stop offset=".5" stop-color="#B69A61"/><stop offset="1" stop-color="#8E7440"/></linearGradient></defs><g transform="translate(10,15)">
+  <g fill="none" stroke="url(#gd)">
+    <path d="M60 3 L117 60 L60 117 L3 60Z" stroke-width="2.4"/>
+    <path d="M60 12 L108 60 L60 108 L12 60Z" stroke-width="0.9" opacity=".55"/>
+    <g stroke-width="1.15" stroke-linecap="round" opacity=".95"><path d="M60 63 Q43 66.5 22 70" /><path d="M60 63 Q47 70.5 30 78" /><path d="M60 63 Q51 74.5 38 86" /><path d="M60 63 Q55 78.5 46 94" /><path d="M60 63 Q59 82.5 54 102" /><path d="M60 63 Q60 84.5 60 106" /><path d="M60 63 Q61 82.5 66 102" /><path d="M60 63 Q65 78.5 74 94" /><path d="M60 63 Q69 74.5 82 86" /><path d="M60 63 Q73 70.5 90 78" /><path d="M60 63 Q77 66.5 98 70" /></g>
+    <path d="M24 63 H96" stroke-width="1.3"/>
+    <path d="M60 60 V24" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g fill="url(#gd)"><ellipse cx="66" cy="51" rx="2.7" ry="5.8" transform="rotate(36 66 51)"/><ellipse cx="54" cy="51" rx="2.7" ry="5.8" transform="rotate(-36 54 51)"/><ellipse cx="66" cy="42" rx="2.7" ry="5.8" transform="rotate(36 66 42)"/><ellipse cx="54" cy="42" rx="2.7" ry="5.8" transform="rotate(-36 54 42)"/><ellipse cx="66" cy="33" rx="2.7" ry="5.8" transform="rotate(36 66 33)"/><ellipse cx="54" cy="33" rx="2.7" ry="5.8" transform="rotate(-36 54 33)"/><ellipse cx="60" cy="23" rx="2.6" ry="5.6"/></g></g><path d="M215.41 90.90Q215.78 90.90 215.78 91.45Q215.78 92 215.41 92Q212.65 92 209.75 91.82Q206.86 91.63 204.19 91.63Q201.15 91.63 198.90 91.82Q196.64 92 193.88 92Q193.52 92 193.52 91.45Q193.52 90.90 193.88 90.90Q198.02 90.90 198.85 89.42Q199.68 87.95 197.47 83.63L190.48 69.46L168.22 69.46L163.80 79.40Q161.41 85.01 163.66 87.95Q165.92 90.90 171.34 90.90Q171.80 90.90 171.80 91.45Q171.80 92 171.34 92Q168.58 92 166.28 91.82Q163.98 91.63 160.49 91.63Q156.99 91.63 154.92 91.82Q152.85 92 149.82 92Q149.45 92 149.45 91.45Q149.45 90.90 149.82 90.90Q152.30 90.90 154.09 89.88Q155.89 88.87 157.64 86.16Q159.38 83.44 161.50 78.57L181.28 33.95Q181.46 33.67 182.11 33.67Q182.75 33.67 182.84 33.95L205.38 79.40Q207.50 83.81 209.16 86.34Q210.81 88.87 212.28 89.88Q213.76 90.90 215.41 90.90M169.23 67.16L189.38 67.16L178.80 45.63L169.23 67.16M238.27 80.87L239.10 41.31Q235.88 35.60 230.91 35.60Q230.63 35.60 230.63 35.05Q230.63 34.50 230.91 34.50Q232.66 34.50 234.63 34.59Q236.61 34.68 237.99 34.68Q240.02 34.68 241.63 34.59Q243.24 34.50 244.16 34.50Q245.44 34.50 246.13 35.37Q246.82 36.25 248.39 39.28L268.63 78.94L286.94 36.80Q287.49 35.60 288.13 35.05Q288.78 34.50 289.70 34.50Q290.52 34.50 291.49 34.59Q292.46 34.68 293.84 34.68Q296.60 34.68 298.53 34.59Q300.46 34.50 302.30 34.50Q302.58 34.50 302.58 35.05Q302.58 35.60 302.30 35.60Q298.07 35.60 296.04 37.17Q294.02 38.73 294.20 42.50L296.23 84.55Q296.41 87.22 296.92 88.60Q297.42 89.98 298.94 90.44Q300.46 90.90 303.40 90.90Q303.59 90.90 303.59 91.45Q303.59 92 303.40 92Q301.01 92 298.07 91.91Q295.12 91.82 291.90 91.82Q288.68 91.82 285.88 91.91Q283.07 92 280.77 92Q280.59 92 280.59 91.45Q280.59 90.90 280.77 90.90Q285.19 90.90 286.48 89.70Q287.76 88.50 287.49 84.55L285.65 45.36L266.05 91.36Q265.96 91.72 265.32 91.72Q264.67 91.72 264.49 91.36L241.49 45.91L240.66 80.87Q240.57 85.74 242.55 88.32Q244.52 90.90 248.48 90.90Q248.76 90.90 248.76 91.45Q248.76 92 248.48 92Q246.46 92 244.34 91.91Q242.22 91.82 239.56 91.82Q236.80 91.82 234.54 91.91Q232.29 92 230.26 92Q229.99 92 229.99 91.45Q229.99 90.90 230.26 90.90Q234.04 90.90 236.11 88.32Q238.18 85.74 238.27 80.87M332.70 44.34Q332.70 47.93 334.54 50.55Q336.38 53.18 339.28 55.29Q342.18 57.41 345.40 59.43Q348.89 61.55 352.07 63.94Q355.24 66.33 357.31 69.41Q359.38 72.50 359.38 76.91Q359.38 81.70 356.90 85.33Q354.41 88.96 350.04 91.03Q345.67 93.10 339.78 93.10Q337.30 93.10 334.59 92.64Q331.87 92.18 329.53 91.36Q327.18 90.53 325.71 89.61Q325.34 89.33 325.11 88.96Q324.88 88.60 324.79 87.86L324.24 73.97Q324.24 73.78 324.24 73.60Q324.42 73.51 324.70 73.42Q325.16 73.42 325.25 73.78Q326.35 76.54 327.87 79.63Q329.39 82.71 331.41 85.28Q333.44 87.86 336.06 89.47Q338.68 91.08 342.08 91.08Q344.48 91.08 346.59 90.25Q348.71 89.42 350.09 87.35Q351.47 85.28 351.47 81.70Q351.47 77.37 349.49 74.29Q347.51 71.21 344.48 68.91Q341.44 66.61 338.13 64.58Q334.91 62.47 331.96 60.26Q329.02 58.05 327.13 55.15Q325.25 52.26 325.25 48.12Q325.25 43.06 328.01 39.84Q330.77 36.62 335.05 35.05Q339.32 33.49 343.83 33.49Q346.87 33.49 350 34.04Q353.12 34.59 355.33 35.60Q356.16 35.88 356.44 36.34Q356.71 36.80 356.71 37.35L356.90 49.77Q356.90 50.14 356.48 50.23Q356.07 50.32 355.88 50.05Q355.42 48.67 354.50 46.23Q353.58 43.79 351.93 41.31Q350.27 38.82 347.79 37.08Q345.30 35.33 341.72 35.33Q338.96 35.33 336.93 36.43Q334.91 37.54 333.80 39.51Q332.70 41.49 332.70 44.34" fill="url(#gd)"/><rect x="153" y="106" width="150.2" height="0.9" fill="url(#gd)" opacity=".8"/><path d="M155.99 128L154.19 128L154.19 115.76L155.99 115.76L162.02 124.86L162.02 115.76L163.82 115.76L163.82 128L162.02 128L155.99 118.90L155.99 128M183.02 128L175.20 128L175.20 115.76L183.02 115.76L183.02 117.43L176.98 117.43L176.98 120.87L182 120.87L182 122.54L176.98 122.54L176.98 126.33L183.02 126.33L183.02 128M199.07 128.25Q197.83 128.25 196.80 127.83Q195.76 127.40 195 126.57Q194.23 125.75 193.81 124.57Q193.38 123.38 193.38 121.88Q193.38 119.90 194.10 118.48Q194.83 117.05 196.11 116.28Q197.39 115.51 199.07 115.51Q201.23 115.51 202.51 116.52Q203.80 117.52 204.27 119.29L202.47 119.61Q202.09 118.51 201.26 117.86Q200.43 117.20 199.17 117.20Q197.87 117.19 197.01 117.77Q196.14 118.36 195.71 119.42Q195.28 120.48 195.27 121.88Q195.26 123.28 195.69 124.33Q196.13 125.38 197 125.97Q197.87 126.56 199.17 126.56Q200.21 126.58 200.97 126.18Q201.72 125.77 202.16 124.99Q202.60 124.21 202.73 123.07L200.35 123.07L200.35 121.64L204.62 121.64Q204.63 121.80 204.64 122.05Q204.65 122.30 204.65 122.36Q204.65 124.06 204 125.40Q203.34 126.73 202.09 127.49Q200.84 128.25 199.07 128.25M222.47 111.42L221.26 114.40L219.87 114.40L221.08 111.42L222.47 111.42M220.46 128.25Q218.62 128.25 217.33 127.45Q216.04 126.65 215.36 125.21Q214.67 123.78 214.67 121.88Q214.67 119.98 215.36 118.55Q216.04 117.11 217.33 116.31Q218.62 115.50 220.46 115.50Q222.29 115.50 223.58 116.31Q224.88 117.11 225.56 118.55Q226.24 119.98 226.24 121.88Q226.24 123.78 225.56 125.21Q224.88 126.65 223.58 127.45Q222.29 128.25 220.46 128.25M220.46 126.56Q221.76 126.58 222.62 125.99Q223.49 125.40 223.92 124.34Q224.35 123.28 224.35 121.88Q224.35 120.48 223.92 119.43Q223.49 118.38 222.62 117.79Q221.76 117.20 220.46 117.20Q219.16 117.18 218.30 117.77Q217.43 118.35 217 119.41Q216.57 120.48 216.56 121.88Q216.55 123.28 216.98 124.33Q217.42 125.38 218.29 125.97Q219.16 126.56 220.46 126.56M242.05 128.25Q240.21 128.25 238.92 127.45Q237.63 126.65 236.94 125.21Q236.26 123.78 236.26 121.88Q236.26 119.98 236.94 118.55Q237.63 117.11 238.92 116.31Q240.21 115.50 242.05 115.50Q244.17 115.50 245.55 116.58Q246.94 117.65 247.49 119.46L245.69 119.94Q245.33 118.66 244.42 117.93Q243.50 117.20 242.05 117.20Q240.75 117.20 239.88 117.78Q239.01 118.37 238.58 119.42Q238.14 120.48 238.14 121.88Q238.13 123.28 238.57 124.34Q239.01 125.39 239.88 125.98Q240.75 126.56 242.05 126.56Q243.50 126.56 244.42 125.83Q245.33 125.09 245.69 123.82L247.49 124.30Q246.94 126.11 245.55 127.18Q244.17 128.25 242.05 128.25M260.31 128L258.53 128L258.53 115.76L260.31 115.76L260.31 128M276.96 128.25Q275.13 128.25 273.84 127.45Q272.54 126.65 271.86 125.21Q271.18 123.78 271.18 121.88Q271.18 119.98 271.86 118.55Q272.54 117.11 273.84 116.31Q275.13 115.50 276.96 115.50Q278.79 115.50 280.09 116.31Q281.38 117.11 282.06 118.55Q282.74 119.98 282.74 121.88Q282.74 123.78 282.06 125.21Q281.38 126.65 280.09 127.45Q278.79 128.25 276.96 128.25M276.96 126.56Q278.26 126.58 279.13 125.99Q279.99 125.40 280.42 124.34Q280.86 123.28 280.86 121.88Q280.86 120.48 280.42 119.43Q279.99 118.38 279.13 117.79Q278.26 117.20 276.96 117.20Q275.66 117.18 274.80 117.77Q273.94 118.35 273.50 119.41Q273.07 120.48 273.06 121.88Q273.05 123.28 273.49 124.33Q273.92 125.38 274.79 125.97Q275.66 126.56 276.96 126.56M297.88 128.25Q296.56 128.25 295.50 127.80Q294.45 127.35 293.76 126.50Q293.08 125.65 292.87 124.49L294.73 124.21Q295.01 125.33 295.90 125.96Q296.79 126.58 297.98 126.58Q298.72 126.58 299.34 126.35Q299.96 126.11 300.34 125.68Q300.72 125.24 300.72 124.63Q300.72 124.29 300.60 124.04Q300.49 123.78 300.29 123.59Q300.09 123.40 299.81 123.26Q299.52 123.12 299.18 123.02L296.04 122.09Q295.59 121.96 295.11 121.74Q294.63 121.52 294.24 121.17Q293.84 120.82 293.60 120.29Q293.35 119.77 293.35 119.02Q293.35 117.89 293.93 117.11Q294.51 116.32 295.51 115.92Q296.50 115.51 297.74 115.51Q298.98 115.53 299.96 115.96Q300.94 116.38 301.59 117.18Q302.24 117.97 302.49 119.10L300.58 119.42Q300.46 118.73 300.04 118.24Q299.62 117.74 299.02 117.47Q298.42 117.20 297.71 117.20Q297.03 117.18 296.47 117.40Q295.90 117.62 295.56 118.02Q295.23 118.42 295.23 118.94Q295.23 119.45 295.53 119.76Q295.82 120.08 296.26 120.26Q296.70 120.44 297.13 120.56L299.39 121.20Q299.82 121.32 300.36 121.52Q300.90 121.72 301.40 122.08Q301.91 122.43 302.24 123.02Q302.57 123.61 302.57 124.51Q302.57 125.43 302.20 126.13Q301.82 126.84 301.17 127.31Q300.52 127.78 299.67 128.02Q298.82 128.25 297.88 128.25" fill="#F4F3EE"/></svg></a>
+        <p style="max-width:360px">Inteligência financeira para transformar necessidades em oportunidades. Estruturação de crédito e capital para o agronegócio e empresas brasileiras.</p>
+      </div>
+      <div><h5>Navegação</h5><ul><li><a href="#desafios">Desafios</a></li><li><a href="#solucoes">Soluções</a></li><li><a href="#agro">AMS Agro</a></li><li><a href="#processo">Como trabalhamos</a></li></ul></div>
+      <div><h5>Contato</h5><ul><li><a href="https://wa.me/5511999285273?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20AMS%20Neg%C3%B3cios%20e%20gostaria%20de%20conversar%20com%20um%20especialista." target="_blank" rel="noopener">WhatsApp (11) 99928-5273</a></li><li><a href="mailto:antonio@amsintermediacao.com.br">antonio@amsintermediacao.com.br</a></li><li>Rua Werner Von Siemens, 111<br>São Paulo – SP · CEP 05069-900</li><li>CNPJ 21.495.638/0001-10</li></ul></div>
+    </div>
+    <p class="legal">Fotografias: Unsplash (licença Unsplash, uso comercial livre).<br>A AMS Negócios atua na assessoria, estruturação e intermediação de operações financeiras e não é instituição financeira. Toda operação está sujeita à análise de crédito, à aprovação e às condições definidas pelos parceiros financeiros. Não garantimos aprovação, taxas ou prazos de liberação. © 2027 AMS Negócios.</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5511999285273?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20AMS%20Neg%C3%B3cios%20e%20gostaria%20de%20conversar%20com%20um%20especialista." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.5.7 4.8 1.9 6.8L3 29l6.8-2.2c1.9 1 4 1.6 6.2 1.6 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26 16 26zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.7-.4z"/></svg>
+</a>
+
+<script>
+  // header on scroll
+  const hdr=document.getElementById('top');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // close mobile menu on click
+  document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+
+  // dores -> selecionadas
+  const sel=new Set();
+  const selCount=document.getElementById('selCount');
+  document.querySelectorAll('.dor').forEach(d=>d.addEventListener('click',()=>{
+    const k=d.dataset.dor;
+    d.classList.toggle('on');
+    d.classList.contains('on')?sel.add(k):sel.delete(k);
+    selCount.textContent=sel.size?`${sel.size} desafio${sel.size>1?'s':''} selecionado${sel.size>1?'s':''}, já incluído${sel.size>1?'s':''} no seu contato.`:'';
+    document.querySelectorAll('[data-group="desafios"] .chip').forEach(c=>c.classList.toggle('on',sel.has(c.textContent.trim())));
+  }));
+
+  // tabs
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on');
+  }));
+
+  // chips
+  document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
+    const c=e.target.closest('.chip'); if(!c) return;
+    if(g.dataset.multi){
+      c.classList.toggle('on');
+      const k=c.textContent.trim();
+      c.classList.contains('on')?sel.add(k):sel.delete(k);
+      document.querySelectorAll('.dor').forEach(d=>d.classList.toggle('on',sel.has(d.dataset.dor)));
+    } else {
+      g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on');
+    }
+  }));
+
+  // multi-step form
+  let step=1;
+  const steps=document.querySelectorAll('.fstep'), bars=document.querySelectorAll('.progress span');
+  const next=document.getElementById('next'), back=document.getElementById('back');
+  const val=id=>document.getElementById(id).value.trim();
+  const chip=g=>[...document.querySelectorAll(`[data-group="${g}"] .chip.on`)].map(c=>c.textContent.trim()).join(', ');
+  function show(){
+    steps.forEach(s=>s.classList.toggle('on',+s.dataset.s===step));
+    bars.forEach((b,i)=>b.classList.toggle('on',i<step));
+    back.style.visibility=step>1&&step<4?'visible':'hidden';
+    next.innerHTML=step===3?'Enviar para a AMS <span class="arrow">→</span>':'Continuar <span class="arrow">→</span>';
+    if(step===4) document.getElementById('fnav').style.display='none';
+  }
+  next.addEventListener('click',()=>{
+    if(step===1&&!val('nome')){document.getElementById('nome').focus();return}
+    if(step===3){
+      if(!val('tel')&&!val('email')){document.getElementById('tel').focus();return}
+      document.getElementById('summary').textContent=
+`Nome: ${val('nome')}
+Empresa: ${val('empresa')||'—'}
+Segmento: ${chip('segmento')||'—'}
+Faturamento: ${val('fat')||'—'}
+Desafios: ${chip('desafios')||'—'}
+Valor da operação: ${val('valor')||'—'}
+Contato: ${[val('tel'),val('email')].filter(Boolean).join(' · ')}
+Melhor horário: ${chip('horario')||'—'}`;
+      document.getElementById('waSend').href='https://wa.me/5511999285273?text='+encodeURIComponent('Olá! Vim pelo site da AMS Negócios.\n\n'+document.getElementById('summary').textContent);
+    }
+    step++;show();
+  });
+  back.addEventListener('click',()=>{step--;show()});
+</script>
+</body>
+</html>
